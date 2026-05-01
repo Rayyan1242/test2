@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Stress Tester</title>
+    <link rel="stylesheet" href="styles/ui.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Extension Stress Tester</h1>
+            <p>Benchmark suite for testing browser extension stability and resource handling.</p>
+        </header>
+
+        <div class="metrics">
+            <div class="metric">
+                <span class="metric-label">Tests run</span>
+                <span class="metric-val" id="m-run">0</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Passed</span>
+                <span class="metric-val pass" id="m-pass">0</span>
+            </div>
+            <div class="metric">
+                <span class="metric-label">Issues flagged</span>
+                <span class="metric-val fail" id="m-fail">0</span>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <div class="dot" id="global-dot"></div>
+            <span id="global-status">Ready — select a test to run</span>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <span class="badge badge-ok">IPC</span>
+                <h3>Message flood</h3>
+                <p>Fires 5,000 postMessage events to stress extension message listeners.</p>
+                <button onclick="startFlood()">Run test</button>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-warn">NAV</span>
+                <h3>Worker fetch burst</h3>
+                <p>Background worker fires rapid fetch requests off the main thread.</p>
+                <button onclick="startRace()">Run test</button>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-ok">DOM</span>
+                <h3>Mutation storm</h3>
+                <p>Rapidly mutates the DOM to test content script overhead.</p>
+                <button onclick="startChaos()">Run test</button>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-warn">LOOP</span>
+                <h3>History spam</h3>
+                <p>Pushes 1,000 history states to trigger repeated URL scanning.</p>
+                <button onclick="startLoop()">Run test</button>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-ok">SCHEME</span>
+                <h3>Blob URL escape</h3>
+                <p>Attempts navigation to a blob: URL to check scheme filtering.</p>
+                <button onclick="startSchemeTest()">Run test</button>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-warn">RAM</span>
+                <h3>Memory pressure</h3>
+                <p>Allocates 5 MB blobs every 100ms. Stops and cleans up after 3s.</p>
+                <button onclick="startRamTest()">Run test</button>
+            </div>
+
+            <div class="card">
+                <span class="badge badge-ok">OVERLAY</span>
+                <h3>Z-index override</h3>
+                <p>Injects a max z-index div to test if block screens can be covered.</p>
+                <button onclick="startOverlayTest()">Run test</button>
+            </div>
+
+            <div class="card card-all">
+                <span class="badge badge-info">ALL</span>
+                <h3>Run all tests</h3>
+                <p>Runs every benchmark sequentially with a short gap between each.</p>
+                <button class="btn-all" onclick="runAll()">Run all</button>
+            </div>
+        </div>
+
+        <div class="log" id="log">
+            <p class="log-placeholder">Logs will appear here...</p>
+        </div>
+    </div>
+
+    <script src="scripts/logger.js"></script>
+    <script src="scripts/bench-ipc.js"></script>
+    <script src="scripts/bench-nav.js"></script>
+    <script src="scripts/bench-dom.js"></script>
+    <script src="scripts/bench-loop.js"></script>
+    <script src="scripts/bench-scheme.js"></script>
+    <script src="scripts/bench-ram.js"></script>
+    <script src="scripts/bench-overlay.js"></script>
+    <script src="scripts/run-all.js"></script>
+</body>
+</html>
